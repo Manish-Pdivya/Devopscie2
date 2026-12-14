@@ -15,12 +15,12 @@ pipeline {
             steps { bat 'mvn test' }
         }
         stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
-                }
-            }
+    steps {
+        withSonarQubeEnv('SonarQube-Local') {
+            bat 'mvn sonar:sonar'
         }
+    }
+}
         stage('Package') {
             steps { bat 'mvn package -DskipTests' }
         }
