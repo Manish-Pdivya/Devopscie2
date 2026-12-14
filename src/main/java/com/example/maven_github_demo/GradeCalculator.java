@@ -21,4 +21,14 @@ public class GradeCalculator {
         }
         return a / b;
     }
+    public void checkCodeQuality() {
+
+        int number = 10;
+
+        if (number == 10) {
+            System.out.println("Number is 10");
+        }
+
+        System.out.println("Number is 10");
+    }
 }
