@@ -1,40 +1,34 @@
-
 pipeline {
     agent any
-
     tools {
-        maven 'Maven3'
+        jdk 'jdk25'
+        maven 'maven3'
     }
-
     stages {
         stage('Checkout') {
-            steps {
-                checkout scm
-            }
+            steps { checkout scm }
         }
-
-        stage('Build, Test and Coverage') {
-            steps {
-                bat 'mvn clean verify'
-            }
+        stage('Build') {
+            steps { bat 'mvn clean compile' }
         }
-
+        stage('Unit Tests') {
+            steps { bat 'mvn test' }
+        }
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2'
+                    bat 'mvn sonar:sonar'
                 }
             }
         }
-    }
-
-    post {
-        success {
-            echo 'BUILD SUCCESSFUL!'
+        stage('Package') {
+            steps { bat 'mvn package -DskipTests' }
         }
-
-        failure {
-            echo 'BUILD FAILED! Check Console Output.'
+    }
+    post {
+        always {
+            junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
+            archiveArtifacts artifacts: 'target/*.jar', allowEmptyArchive: true
         }
     }
 }
