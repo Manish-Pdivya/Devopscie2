@@ -29,6 +29,13 @@ public class GradeCalculator {
             System.out.println("Number is 10");
         }
 
-        System.out.println("Number is 10");
+        if (number == 10) {
+            System.out.println("Number is 10 again");
+        }
+
+        String message = "Hello";
+        message = "Hello";
+
+        System.out.println(message);
     }
 }
