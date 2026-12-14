@@ -38,4 +38,12 @@ public class GradeCalculator {
 
         System.out.println(message);
     }
+    public static void sonarQubeDemo() {
+
+        String message = null;
+
+        int length = message.length();
+
+        System.out.println("Length: " + length);
+    }
 }
